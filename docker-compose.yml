@@ -8,3 +8,27 @@ services:
     environment:
       HTTP_PROXY: 'http://172.17.0.1:2081'
       HTTPS_PROXY: 'http://172.17.0.1:2081'
+      DATABASE_URL: 'Host=secretteller_db;Password=12345;Username=secretteller;Database=secretteller'
+    networks:
+      - secretteller_internal
+  db:
+    image: postgres
+    container_name: secretteller_db
+    restart: always
+    environment:
+      POSTGRES_DB: "secretteller"
+      POSTGRES_USER: "secretteller"
+      POSTGRES_PASSWORD: "12345"
+    expose:
+      - 5432
+    networks:
+      - secretteller_internal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - init.sql:/docker-entrypoint-initdb.d/1-schema.sql
+
+networks:
+  secretteller_internal:
+
+volumes:
+  pgdata:

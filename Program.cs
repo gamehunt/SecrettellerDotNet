@@ -6,6 +6,8 @@ using Secretteller.Commands;
 
 namespace Secretteller {
     class Program {
+        public static BotDatabaseContext Database { get; internal set; }
+
         static void Main(string[] args)
         {
             MainAsync().GetAwaiter().GetResult();
@@ -14,6 +16,7 @@ namespace Secretteller {
         static async Task MainAsync()
         {
             DotNetEnv.Env.Load();
+            Database = new BotDatabaseContext();
             var client = new DiscordClient(
                     new DiscordConfiguration()
                     {
