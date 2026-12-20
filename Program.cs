@@ -22,7 +22,7 @@ namespace Secretteller {
                     {
         				Token = DotNetEnv.Env.GetString("TOKEN"),
         				TokenType = TokenType.Bot,
-        				Intents = DiscordIntents.AllUnprivileged,
+        				Intents = DiscordIntents.AllUnprivileged | DiscordIntents.MessageContent,
                         AutoReconnect = true,
                         Proxy = HttpClient.DefaultProxy,
                     });
@@ -43,6 +43,8 @@ namespace Secretteller {
             appCommands.RegisterGlobalCommands<VoiceRoomCommands>();
         #endif
         
+			BotEventHandler.LoadCommands();
+
             await client.ConnectAsync();
             await Task.Delay(-1);
         }

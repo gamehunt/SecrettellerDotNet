@@ -26,6 +26,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - init.sql:/docker-entrypoint-initdb.d/1-schema.sql
+      - commands.json:/App/commands.json
 
 networks:
   secretteller_internal:
