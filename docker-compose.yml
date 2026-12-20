@@ -11,6 +11,8 @@ services:
       DATABASE_URL: 'Host=secretteller_db;Password=12345;Username=secretteller;Database=secretteller'
     networks:
       - secretteller_internal
+    volumes:
+      - ./commands.json:/App/commands.json
   db:
     image: postgres
     container_name: secretteller_db
@@ -25,8 +27,7 @@ services:
       - secretteller_internal
     volumes:
       - pgdata:/var/lib/postgresql/data
-      - init.sql:/docker-entrypoint-initdb.d/1-schema.sql
-      - commands.json:/App/commands.json
+      - ./init.sql:/docker-entrypoint-initdb.d/1-schema.sql
 
 networks:
   secretteller_internal:
